@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body{
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(45deg,#123458,#4E8D9C);
+    }
+    .calculator{
+      
+        border: 1px solid #717377;
+        padding: 20px;
+        border-radius: 20px;
+        background: transparent;
+        box-shadow: 0px 3px 15px rgba(255, 250, 250, 0.5);
+    }
+    input{
+      width: 320px;
+      font-size: 40px;
+      border: none;
+      background: transparent;
+      text-align: right;
+      margin: 20px 0px;
+      padding: 20px 10px;
+      outline: none;
+      cursor: pointer;
+      color: #fff;
+    }
+    input::placeholder{
+      color: #fff;
+    }
+    button{
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      margin: 10px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      box-shadow: -8px -8px 15px rgba(255, 250, 250, 0.1);
+      font-size: 22px;
+      background: transparent;
+      transition: background-color 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.15s ease,
+              box-shadow 0.25s ease;
+}
+    .equalBtn{
+      background-color: rgb(9, 142, 71);
+    }
+    .equalbtn{
+      background-color: #2ec0e5;
+    }
+    .operator{
+     color: rgb(151, 245, 12);
+    }
+   
+    .equalBtn:hover {
+    background-color: rgb(12, 168, 85);
+}
+
+    .equalbtn:hover {
+    background-color: #45cef0;
+}
+
+
+    button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+  </style>
+  <title>Document</title>
+</head>
+<body>
+    <div class="calculator">
+    <input type="text" placeholder="0" id="inputBox">
+    <div>
+      <button class="equalBtn">AC</button>
+      <button class="operator">DEL</button>
+      <button class="operator">%</button>
+      <button class="operator">/</button>
+    </div>
+    <div>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">*</button>
+    </div>
+    <div>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="operator">-</button>
+    </div>
+    <div>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="operator">+</button>
+    </div>
+    <div>
+      <button>00</button>
+      <button>0</button>
+      <button class="operator">.</button>
+      <button class="equalbtn">=</button>
+    </div>
+  </div>
+  <p style="height: 5000px;"></p>
+
+
+
+
+
+  <script>
+   let input=document.getElementById('inputBox');
+   let buttons=document.querySelectorAll('button');
+   let string='';
+   let arr=Array.from(buttons);
+   arr.forEach((button)=>{
+    button.addEventListener('click',(e)=>{
+      if(e.target.innerHTML == '='){
+        string= eval(string);
+        input.value=string
+      }else if(e.target.innerHTML== 'AC'){
+        string='';
+        input.value=string;
+      }else if(e.target.innerHTML=='DEL'){
+        string=string.substring(0, string.length -1)
+        input.value=string
+      }else if(e.target.innerHTML== '%'){
+        string=eval(string)/100;
+        input.value=string
+      }else{
+        string += e.target.innerHTML
+        input.value=string
+      }
+    })
+   })
+  </script>
+</body>
+</html>
